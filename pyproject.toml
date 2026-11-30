@@ -1,0 +1,22 @@
+[project]
+name = "aurion-ensiie"
+version = "0.1.0"
+description = "Planning AurionWeb ENSIIE : CLI, export iCalendar et serveur MCP"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "python-dotenv>=1.0",
+    "mcp>=1.2",
+]
+
+[project.scripts]
+aurion = "aurion_ensiie.cli:main"
+aurion-mcp = "aurion_ensiie.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["aurion_ensiie"]
