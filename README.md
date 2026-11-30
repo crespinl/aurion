@@ -2,11 +2,6 @@
 
 Lire son emploi du temps AurionWeb ENSIIE plus confortablement : en ligne de
 commande, dans son agenda (export `.ics`), ou via un agent IA (serveur MCP).
-
-> Projet personnel non officiel, réalisé avec l'aide de Claude (Anthropic).
-> Il rejoue les requêtes de ton navigateur avec **tes** identifiants : n'en
-> abuse pas (une synchronisation toutes les quelques heures suffit).
-
 ## Installation
 
 ```bash
@@ -15,14 +10,14 @@ pip install -e .
 cp .env.example .env    # puis remplis AURION_USER et AURION_PASSWORD
 ```
 
-## Premier lancement (mode debug recommandé)
+## Premier lancement
 
 ```bash
-aurion sync --debug
+aurion sync
 ```
 
 Le mode `--debug` enregistre chaque page dans `~/.aurion-ensiie/debug/`
-(mot de passe masqué). Si quelque chose casse, c'est là qu'on regarde :
+(mot de passe masqué).
 
 | Fichier | Étape |
 |---|---|
@@ -162,12 +157,3 @@ Claude Code : `claude mcp add aurion-ensiie -- /chemin/vers/.venv/bin/aurion-mcp
 Avec une installation `pip install -e .`, le `.env` du dossier du projet est
 lu quel que soit le dossier de lancement ; sinon passe `AURION_USER` /
 `AURION_PASSWORD` (et `AURION_DATA_DIR`) dans le bloc `env`.
-
-## Points à ajuster après le premier test
-
-- **Découpage des titres** (`models.py`, `_guess_fields`) : Aurion concatène
-  matière, type, salle et intervenant dans un seul titre, dans un ordre propre
-  à chaque école. Regarde `06_events_*.xml` et adapte.
-- **Libellé du menu** (`client.py`, `PLANNING_LABELS`) si ton menu ne s'appelle
-  pas « Mon planning ».
-- **Double authentification** sur le CAS : non gérée pour l'instant.
